@@ -571,6 +571,7 @@
         let isScenarioInitialized = false;
         let isScenarioStarted = false;
         let scenario1SceneCount = 0;
+        let scenario2SceneCount = 0;
 
         const isSoundOn = true;
         let currentBgmSrc = "";
@@ -1474,7 +1475,8 @@
 
             const groups = [
                 { label: "scenario", start: 0, end: scenario1SceneCount },
-                { label: "scenario2", start: scenario1SceneCount, end: scenarioList.length }
+                { label: "scenario2", start: scenario1SceneCount, end: scenario1SceneCount + scenario2SceneCount },
+                { label: "scenario3", start: scenario1SceneCount + scenario2SceneCount, end: scenarioList.length }
             ];
 
             groups.forEach(({ label, start, end }) => {
@@ -1551,6 +1553,15 @@
             if (typeof SCENARIO2 !== "undefined" && Array.isArray(SCENARIO2)) {
                 window.SCENARIO2 = SCENARIO2;
                 return window.SCENARIO2;
+            }
+            return null;
+        }
+
+        function getGlobalScenario3() {
+            if (Array.isArray(window.SCENARIO3)) return window.SCENARIO3;
+            if (typeof SCENARIO3 !== "undefined" && Array.isArray(SCENARIO3)) {
+                window.SCENARIO3 = SCENARIO3;
+                return window.SCENARIO3;
             }
             return null;
         }
@@ -2955,31 +2966,29 @@
         function mergeLoadedScenarios() {
             const s1 = getGlobalScenario();
             const s2 = getGlobalScenario2();
+            const s3 = getGlobalScenario3();
             scenario1SceneCount = Array.isArray(s1) ? s1.length : 0;
+            scenario2SceneCount = Array.isArray(s2) ? s2.length : 0;
 
-            if (Array.isArray(s1) && Array.isArray(s2)) {
-                window.SCENARIO = [...s1, ...s2];
-            } else if (Array.isArray(s1)) {
-                window.SCENARIO = s1;
-            } else if (Array.isArray(s2)) {
-                window.SCENARIO = s2;
-            }
+            window.SCENARIO = [
+                ...(Array.isArray(s1) ? s1 : []),
+                ...(Array.isArray(s2) ? s2 : []),
+                ...(Array.isArray(s3) ? s3 : [])
+            ];
 
             for (const key of ["SE_DICT", "BGM_DICT", "TIPS_DICT"]) {
                 const base = getDictValue(key);
                 const extra = getDictValue(key + "2");
-                if (base && typeof base === "object") {
-                    window[key] = extra && typeof extra === "object" ? Object.assign({}, base, extra) : base;
-                } else if (extra && typeof extra === "object") {
-                    window[key] = extra;
-                }
+                const extra3 = getDictValue(key + "3");
+                const parts = [base, extra, extra3].filter((dict) => dict && typeof dict === "object");
+                window[key] = parts.length ? Object.assign({}, ...parts) : undefined;
             }
         }
 
         async function initScenarioApp(preserveSceneIndex = 0, resetToStart = true) {
             try {
                 if (!isScenarioInitialized) {
-                    const targets = ["./scenario.js", "./scenario2.js"];
+                    const targets = ["./scenario.js", "./scenario2.js", "./scenario3.js"];
                     const results = {};
                     for (const file of targets) {
                         results[file] = await loadScriptSequential(file);

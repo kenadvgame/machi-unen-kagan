@@ -1,9 +1,10 @@
-const CACHE_NAME = "machi-unen-kagan-v1";
+const CACHE_NAME = "machi-unen-kagan-v2";
 const APP_SHELL = [
     "./",
     "./index.html",
     "./scenario.js",
     "./scenario2.js",
+    "./scenario3.js",
     "./pwa.js",
     "./manifest.webmanifest",
     "./asset-manifest.json",
@@ -19,6 +20,7 @@ function isAppSource(url) {
         "/pwa.js",
         "/scenario.js",
         "/scenario2.js",
+        "/scenario3.js",
         "/asset-manifest.json"
     ].some((suffix) => url.pathname.endsWith(suffix));
 }

@@ -183,7 +183,7 @@ const TIPS_DICT = {
     },
     "米軍かぶれの変人": {
         title: "米軍かぶれの変人",
-        body: "パトリック・ダンディ。年齢不詳の中年男。自称「アメリカ空軍パイロットで貴族」。うさんくさ～",
+        body: "パトリック・ダンディ。年齢不詳の中年男。自称『アメリカ空軍パイロットで貴族』。うさんくさ～",
         imageUrl: "./assets/movies/tips10.mp4",
         bgmMute: true,
         videoTransitionToTips: true,

@@ -1,7 +1,9 @@
 (() => {
     if (window.pwaDisabled) {
+        const webOnlyWarning = document.getElementById("web-only-warning");
         const offlineInstructions = document.getElementById("offline-instructions");
         const offlineSave = document.getElementById("offline-save");
+        if (webOnlyWarning) webOnlyWarning.hidden = false;
         if (offlineInstructions) offlineInstructions.hidden = true;
         if (offlineSave) offlineSave.hidden = true;
 

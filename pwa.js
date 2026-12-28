@@ -1,4 +1,23 @@
 (() => {
+    if (window.pwaDisabled) {
+        const offlineInstructions = document.getElementById("offline-instructions");
+        const offlineSave = document.getElementById("offline-save");
+        if (offlineInstructions) offlineInstructions.hidden = true;
+        if (offlineSave) offlineSave.hidden = true;
+
+        if ("serviceWorker" in navigator) {
+            const appScope = new URL("./", window.location.href).href;
+            navigator.serviceWorker.getRegistrations()
+                .then((registrations) => Promise.all(registrations
+                    .filter((registration) => registration.scope === appScope)
+                    .map((registration) => registration.unregister())))
+                .catch((error) => {
+                    console.error("Could not disable the PWA service worker:", error);
+                });
+        }
+        return;
+    }
+
     const saveButton = document.getElementById("offline-save-button");
     const progress = document.getElementById("offline-progress");
     const statusText = document.getElementById("offline-status");

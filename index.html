@@ -6,6 +6,13 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#050505">
     <link rel="manifest" href="./manifest.webmanifest">
+    <script>
+        window.pwaDisabled = new URLSearchParams(window.location.search).get("no-pwa") === "1";
+        if (window.pwaDisabled) {
+            document.querySelector('link[rel="manifest"]').remove();
+            document.querySelector('meta[name="mobile-web-app-capable"]').remove();
+        }
+    </script>
     <title>サウンドノベル 街 雲煙過眼</title>
     <style>
         * {
@@ -534,11 +541,13 @@
                 <h1 id="start-title">サウンドノベル 街 雲煙過眼</h1>
                 <div id="start-notice">
                     <p>こちらは読み上げプレイ参加者向けの公開となります。一般には公開しないでください。</p>
-                    <p>オフラインで利用する場合:</p>
-                    <ul>
-                        <li>事前に「オフライン用に保存」を完了する</li>
-                        <li>保存後にキャッシュやサイトデータを削除しない</li>
-                    </ul>
+                    <div id="offline-instructions">
+                        <p>オフラインで利用する場合:</p>
+                        <ul>
+                            <li>事前に「オフライン用に保存」を完了する</li>
+                            <li>保存後にキャッシュやサイトデータを削除しない</li>
+                        </ul>
+                    </div>
                 </div>
                 <div id="offline-save">
                     <button id="offline-save-button" type="button" disabled>オフライン用に保存（約587 MiB）</button>

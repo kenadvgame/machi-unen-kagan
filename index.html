@@ -1423,21 +1423,7 @@
         }
 
         function getBackgroundImageCss(imageUrl) {
-            const isLocalPreview =
-                location.protocol === "file:" ||
-                ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname.toLowerCase());
-            const jpegPath = String(imageUrl || "").trim();
-            const match = isLocalPreview
-                ? jpegPath.match(/^(.*\/)jpg\/([^/?#]+)\.jpg([?#].*)?$/i)
-                : null;
-
-            if (!match) {
-                return `url('${jpegPath}')`;
-            }
-
-            const pngPath = `${match[1]}${match[2]}.png${match[3] || ""}`;
-            // Put the source PNG first; the generated JPEG remains as a fallback if no PNG exists.
-            return `url('${pngPath}'), url('${jpegPath}')`;
+            return `url('${String(imageUrl || "").trim()}')`;
         }
 
         function applyBgOverlay(scene) {
@@ -2126,9 +2112,23 @@
             return chunks.length > 0 ? chunks : [rawText];
         }
 
+        function fitStoryTextToTenLines() {
+            const availableHeight = textScreenEl.clientHeight;
+            if (availableHeight <= 0) return;
+
+            const textStyle = getComputedStyle(storyTextEl);
+            const fontSize = parseFloat(textStyle.fontSize);
+            const lineHeight = parseFloat(textStyle.lineHeight);
+            if (!Number.isFinite(fontSize) || fontSize <= 0 || !Number.isFinite(lineHeight)) return;
+
+            storyTextEl.style.fontSize = `${availableHeight * 0.95 / (10 * lineHeight / fontSize)}px`;
+        }
+
         function rebuildDisplayPages(preserveSceneIndex = 0) {
             const scenarioList = getGlobalScenario();
             if (!Array.isArray(scenarioList)) return;
+
+            fitStoryTextToTenLines();
 
             const prevHtml = storyTextEl.innerHTML;
             const prevOverflowY = textScreenEl.style.overflowY;
